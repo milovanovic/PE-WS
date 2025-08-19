@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Prompt Engineering Workshop</title>
+
+		<meta name="description" content="Prompt Engineering for Yandex 2025 - Workshop">
+		<meta name="author" content="Vladimir Milovanović">
+
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<link rel="stylesheet" href="dist/reset.css">
+		<link rel="stylesheet" href="dist/reveal.css">
+		<link rel="stylesheet" href="dist/theme/blood.css" id="theme">
+		<!--<link rel="stylesheet" href="dist/theme/beige.css" id="theme">-->
+		<!--<link rel="stylesheet" href="dist/theme/white.css" id="theme">-->
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<style>
+				h3, h4, h5, h6 {
+				  text-transform: none !important;
+				}
+			</style>
+
+			<!-- Any section element inside of this container is displayed as a slide -->
+			<div class="slides">
+				<section>
+					<h2>Prompt Engineering</h2>
+					<h3>Workshop for Yandex 2025</h3>
+					<img src="./slike/logo/unikg_logo.png" height="123">
+					<p>
+						<strong>Vladimir Milovanović</strong><br>
+						<small>Associate Professor of EECS</small><br>
+						<small>Center for Integrated Systems<br>
+						       Department of Electrical Engineering and Computer Sciences<br>
+						       Faculty of Engineering, University of Kragujevac</small>
+					</p>
+				</section>
+
+				<section>
+					<h3>Generative AI & LLMs</h3>
+					<img src="./slike/Théâtre_D’opéra_Spatial.png" width="730">
+
+						<small><strong>GenAI</strong> uses generative models to produce text, audio, images, videos, or other forms of data based on the input, which as a rule comes in the form of natural language <strong>prompts</strong>.</small>
+
+				</section>
+
+				<section>
+					<h3>Chatbot versus LLMs</h3>
+					<blockquote cite="https://en.wikipedia.org/wiki/Chatbot">
+						&ldquo;A <strong>chatbot</strong> (originally chatterbot) is a software application or web interface designed to have textual or spoken conversations.&rdquo;
+					</blockquote>
+
+					<blockquote cite="https://en.wikipedia.org/wiki/Large_language_model">
+						&ldquo;A <strong>large language model</strong> (LLM) is a language model trained with self-supervised machine learning on a vast amount of text, designed for natural language processing tasks, especially language generation.&rdquo;
+					</blockquote>
+				</section>
+
+				<section>
+					<h3>Language models</h3>
+					<blockquote cite="https://web.stanford.edu/~jurafsky/slp3/">
+						&ldquo;A <strong>language model</strong> (LM) is a probabilistic model that assigns a probability distribution over a sequence of words.&rdquo;
+					</blockquote>
+					<p>
+						The most advanced LM forms are transformer-architecture-based deep neural networks (that are fine-tuned to give more conversational-like outputs).
+					</p>
+				</section>
+
+				<section>
+					<h3>Overview of current LLMs/RLMs</h3>
+					<ul style="list-style-type:disc;">
+						<li class="fragment">US-based:</li>
+							<ul style="list-style-type:circle;">
+								<li class="fragment">OpenAI's LLMs: <b>GPT</b>-<em>N</em>, <em>N</em> &in; {1,2,3,3.5,4,4o,4.5,5}</li>
+								<li class="fragment">OpenAI's RLMs: o1, o3, o4, also "-mini" variants</li>
+								<li class="fragment">Google's Gemini: 1.0, 1.5, 2.0, 2.5 with Flash & Pro</li>
+								<li class="fragment">Anthropic's Claude: 3.7, 4.1, Haiku, Sonnet, Opus</li>
+								<li class="fragment">Meta's LLaMA: 3, 3.1, 3.2, 3.3, 4</li>
+								<li class="fragment">xAI's LLMs: Grok-<em>N</em>, <em>N</em> &in; {1, 1.5, 2, 3, 4}</li>
+							</ul>
+						<li class="fragment">China-based: DeepSeek-V3/-R1</li>
+						<li class="fragment">European-based: Mistral, etc.</li>
+						<li class="fragment">Russian-based: Sber, Yandex, etc.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Overview of current LLMs/RLMs</h3>
+					<img src="./slike/HandsOnLLMs/Figure1-28.png" width="800">
+					<p style="text-align:left;">
+						A well-formulated prompt is like a well-crafted brief: it guides your thinking in the desired direction and defines the framework for the solution.
+					</p>
+				</section>
+
+				<section>
+					<h3>Overview of current Chatbots</h3>
+					<ul style="list-style-type:disc;">
+						<li class="fragment">US-based:</li>
+							<ul style="list-style-type:circle;">
+								<li class="fragment">OpenAI's <a href="https://chatgpt.com/">ChatGPT</a></li>
+								<li class="fragment">Google's <a href="https://gemini.google.com/">Gemini</a></li> 
+								<li class="fragment">Anthropic's <a href="https://claude.ai/">Claude</a></li>
+								<li class="fragment">xAI's <a href="https://grok.com/">Grok</a></li>
+								<li class="fragment">Microsoft's <a href="https://copilot.microsoft.com/">Copilot</a></li>
+								<li class="fragment">Meta's <a href="https://www.meta.ai/">Meta AI</a></li> 
+							</ul>
+						<li class="fragment">China's: <a href="https://chat.deepseek.com/">DeepSeek</a>, Alibaba's <a href="https://chat.qwen.ai/">Qwen</a>, Baidu's <a href="https://chat.qwen.ai/">Ernie</a>,...</li>
+						<li class="fragment">Europe's: Mistral's <a href="https://chat.mistral.ai/">Le Chat</a>, etc.</li>
+						<li class="fragment">Russia's: Sber(bank)'s <a href="https://giga.chat/">GigaChat</a>, Yandex's <a href="https://alice.yandex.ru/">Alice</a></li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Prompt and Prompt Engineering</h3>
+					<img src="./slike/ChatGPTprompt.png" width="960">
+					<p>
+						<small><strong>Prompt engineering</strong> is the process of structuring, crafting and/or refining an instruction in order to produce better outputs from a generative artificial intelligence (AI) model.</small>
+					</p>
+				</section>
+
+				<section>
+					<h3>Tokens versus Words</h3>
+					<img src="./slike/OpenAItokenizer.png" width="600">
+				</section>
+
+				<section>
+					<h3>How the "black box" works?</h3>
+					<img src="./slike/HandsOnLLMs/Figure1-26.png" width="800">
+					<p style="text-align:left;">
+						A well-formulated prompt is like a well-crafted brief: it guides your thinking in the desired direction and defines the framework for the solution.
+					</p>
+				</section>
+
+				<section>
+					<p style="text-align:left;">
+					<strong>Prompt as a navigation aid in semantic space:</strong>
+					LLMs navigate through a high-dimensional vector space in
+					which concepts and their relationships are mapped. Your
+					prompt acts like a coordinate system that determines in
+					which area of this space the answer is generated.
+					</p>
+					<p style="text-align:left;">
+					<strong>Prompt engineering as a precision instrument:</strong>
+					The quality of an AI response is largely determined by the
+					information density and structure of the queries. Like a
+					navigation system, the LLM needs clear instructions and
+					context in order to find the right path through the complex
+					knowledge space.
+					</p>
+				</section>
+
+				<section>
+					<h3>Prompting techniques</h3>
+					<ol style="margin-top:1cm;">
+						<li class="fragment"><em>Basic Prompting</em></li>
+						<li class="fragment"><em>Instruction-based Prompting</em></li>
+						<li class="fragment"><em>In-Context Learning a.k.a. Example-based Prompting</em></li>
+						<ul>
+							<li class="fragment"><em>Zero-shot prompting</em></li>
+							<li class="fragment"><em>One-shot-prompting</em></li>
+							<li class="fragment"><em>Few-shot prompting</em></li>
+						</ul>
+						<li class="fragment"><em>Persona Patterns</em></li>
+						<li class="fragment"><em>Chain-of-Thought prompting</em></li>
+						<li class="fragment"><em>Tree-of-Thought prompting</em></li>
+						<li class="fragment"><em>Reasoning and Acting (ReAct)</em></li>
+					</ol>
+				</section>
+
+				<section>
+					<h3>Basic prompting</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-6.png" width="800">
+					<p style="text-align:left;">
+						The simplest prompt form in which an LLM will simply try to complete the sentence, e.g., Roses are red...
+					</p>
+				</section>
+
+				<section>
+					<h3>Instruction-based prompting</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-7and8.png" width="800">
+					<p style="text-align:left;">
+						Application for a <span style="color:lightgreen;">specific question or task</span><br>
+						With or without <span style="color:red;">"output indicators"</span>
+					</p>
+				</section>
+
+				<section>
+					<h3>Instruction prompting examples</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-9.png" width="960">
+				</section>
+
+				<section>
+					<h3>Other instruction prompting</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-10.png" width="960">
+					<ul style="text-align:left;">
+						<li class="fragment"><em>A good prompt is based on several factors</em></li>
+						<li class="fragment"><em>First, the instructions (What is to be done / achieved?)</em></li>
+						<li class="fragment"><em>What data should be used to achieve this?</em></li>
+						<li class="fragment"><em>Use of output indicators, etc., but there is more...</em></li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>What defines a good prompt?</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-11.png" width="800">
+				</section>
+
+				<section>
+					<h3>Zero-shot prompting</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-13a.png" width="640">
+					<ul style="text-align:left;">
+						<li class="fragment"><em>Prompting without any examples or demonstrations</em></li>
+						<li class="fragment"><em>Model relies solely on its pre-existing knowledge</em></li>
+						<li class="fragment"><em>Useful for tasks where the LLM can apply its under-standing without needing additional context/training.</em></li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>One-shot prompting</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-13b.png" width="640">
+					<ul style="text-align:left;">
+						<li class="fragment"><em>Single example guides understanding & task execution</em></li>
+						<li class="fragment"><em>Single instance balances simplicity and effectiveness!</em></li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Few-shot prompting</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-13c.png" width="640">
+					<ul style="text-align:left;">
+						<li class="fragment"><em>A good example could be worth a thousand words!</em></li>
+						<li class="fragment"><em>Limit to 2–5 examples since more isn't always better!</em></li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Chain Prompting</h3>
+					<ul style="text-align:left;">
+						<li><em>Instead of solving the problem within a single prompt, it can be also broken and solved between prompts!</em></li>
+					</ul>
+					<img src="./slike/HandsOnLLMs/Figure6-14.png" width="640">
+					<ul style="text-align:left;">
+						<li><em>The output of one prompt is used as input for the next, creating a continuous chain of interactions to solve it!</em></li>
+					</ul>
+				</section>
+
+				<section>
+					<img src="./slike/HandsOnLLMs/TFaSbyDK.jpg" height="550">
+					<img src="./slike/HandsOnLLMs/brain-systems-01-1024x1024.avif" height="590">
+				</section>
+
+				<section>
+					<h3>Reasoning in LLMs</h3>
+					<ul style="text-align:left;">
+						<li class="fragment">How to stimulate LLMs to use <em>System 2</em> thinking?</li>
+						<li class="fragment">A <em>System 1</em> way of thinking is fast, intuitive, and automatic (autopilot) &mdash; just like how generative models produce tokens without self-reflection.</li>
+						<li class="fragment"><em>System 2</em> way of thinking is slower, conscious, and logical, involving brainstorming and self-reflection.</li>
+						<li class="fragment">If we could teach generative models to imitate self-reflection, they would produce more thoughtful, <em>System 2</em>-like responses than with <em>System 1</em> thinking.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Chain-of-Thought Prompting</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-15.png" width="800">
+				</section>
+
+				<section>
+					<h3>Zero-shot Chain-of-Thought</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-16.png" width="640">
+				</section>
+
+				<section>
+					<h3>Few-shot Chain-of-Thought</h3>
+					<ul style="text-align:left;">
+						<li class="fragment"><strong>Prompt example:</strong> A train takes 2 hours to travel 60km. What is its speed? Answer: 60 ÷ 2 = 30 km/h.</li>
+						<li class="fragment"><strong>Now solve the following problem:</strong> If a car takes 3 hours to travel 150km then what is its speed?</li>
+						<li class="fragment"><strong>Response:</strong> 150 ÷ 3 = 50 km/h.</li>
+						<li class="fragment">This approach is best for tasks that require context learning and improved response consistency.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Self-Consistency Sampling</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-17.png" width="800">
+				</section>
+
+				<section>
+					<h3>Tree-of-Thought Prompting</h3>
+					<ul style="text-align:left;">
+						<li class="fragment">Chain-of-thought and self-consistency aim to enable more complex reasoning patterns.</li>
+						<li class="fragment">By choosing and refining multiple "thoughts," results from generative model are improved.</li>
+						<li class="fragment">Tree-of-thought enhances this by allowing deeper exploration of ideas.</li>
+						<li class="fragment">Tree-of-Thought method breaks down problems into multiple steps, prompting the model to consider different solutions at each stage.</li>
+						<li class="fragment">It then selects the best solution.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Tree-based Tought Process</h3>
+					<img src="./slike/HandsOnLLMs/Figure6-18.png" width="800">
+				</section>
+
+				<section>
+					<h3>Reasoning language models a.k.a. Large reasoning models</h3>
+					<ul style="text-align:left;">
+						<li class="fragment">A recent trend: automatize previous techniques</li>
+						<li class="fragment">Multiple ways to achieve this:</li>
+						<ul>
+							<li class="fragment">Feedback neural networks</li>
+							<li class="fragment">Group Relative Policy Optimization (GRPO)</li>
+							<li class="fragment">etc.</li>
+						</ul>
+						<li class="fragment">Results: Gold medals at IMO, IOI, etc.</li>
+						<li class="fragment">The future is "scary" (and looks very different)...</li>
+						<li class="fragment">...especially when combined with "agents"!</li>
+					</ul>
+				</section>
+
+
+
+				
+
+				<section data-auto-animate>
+					<h3>Hallucinations Example</h3>
+					<img src="./slike/Hallucination-BelgradeBridge1.png" width="800">
+				</section>
+				<section data-auto-animate>
+					<h3>Hallucinations Example</h3>
+					<img src="./slike/Hallucination-BelgradeBridge2.png" width="800">
+				</section>
+				<section data-auto-animate>
+					<h3>Hallucinations Example</h3>
+					<img src="./slike/Hallucination-BelgradeBridge3.png" width="800">
+				</section>
+
+
+				<section>
+					<h3>Vibe coding</h3>
+					<ul style="text-align:left;">
+						<li class="fragment">Vibe coding (or vibecoding) is a recently coined approach to software development where a person describes what they want in plain language—often just a few sentences or prompts—and an artificial intelligence (AI), usually a large language model (LLM), generates the code or application for them.</li>
+						<li class="fragment">Instead of manually writing code, the user interacts conversationally with the AI, guiding, testing, and refining the results, often without fully understanding the underlying code.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Vibe coding</h3>
+					<ul style="text-align:left;">
+						<li class="fragment">The term was introduced by Andrej Karpathy in early 2025 and refers to a style where the programmer "just sees things, says things, runs things, and copy-pastes things, and it mostly works," making coding accessible even to those without traditional programming skills.</li>
+						<li class="fragment">Vibe coding is especially popular for quick prototypes and smaller projects, but it comes with risks around code quality and reliability since users may accept code they don’t fully comprehend.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Vibe coding Trends</h3>
+					<img src="./slike/VibeCodingTrends.png" width="800">
+				</section>
+
+				<section>
+					<h3>Democratization (anarchization) of coding and programming</h3>
+					<ul style="text-align:left;">
+						<li class="fragment">Vibe coding enables amateur programmers to create software prototypes without needing the extensive training and skills traditionally required for software development.</li>
+						<li class="fragment">This democratization (or anarchization for critics) opens up new opportunities for niche markets and allows small teams to achieve significant successes.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h3>Vibe Coding to Vibe Debugging?</h3>
+					<img src="./slike/VibeDebugging.png" width="480">
+				</section>
+
+				<section>
+					<h3>Prompts as Specifications</h3>
+					<ul style="text-align:left;">
+						<li class="fragment">To that aspect source code in vibe coding is just as sort of a traditional binary blob that is generated.</li>
+						<li class="fragment">This is why the actual prompts should now be version controlled and not the generated source.</li>
+						<li class="fragment">In the present era where AI transforms software development, the most valuable skill isn't writing code - it is communicating intent with precision.</li>
+						<li class="fragment">Specifications, not prompts nor code, are becoming the fundamental unit of programming: spec-writing is becoming the new superpower that is deficient.</li>
+						<li class="fragment">This will probably be a new trend in the industry.</li>
+					</ul>
+				</section>
+
+			    <section>
+      				<h1>Thank You!</h1>
+      				<p>Questions?</p>
+    			</section>
+				<!-- 
+				<section style="text-align: left;">
+					<h1>THE END</h1>
+					<p>
+						- <a href="https://slides.com">Try the online editor</a> <br>
+						- <a href="https://github.com/hakimel/reveal.js">Source code &amp; documentation</a>
+					</p>
+				</section>
+				-->
+
+			</div>
+
+		</div>
+
+		<script src="dist/reveal.js"></script>
+		<script src="plugin/zoom/zoom.js"></script>
+		<script src="plugin/notes/notes.js"></script>
+		<script src="plugin/search/search.js"></script>
+		<script src="plugin/math/math.js"></script>
+		<script>
+
+			// Also available as an ES module, see:
+			// https://revealjs.com/initialization/
+			Reveal.initialize({
+				center: false,
+				controls: true,
+				embedded: false,
+				hash: true,
+				progress: true,
+				slideNumber: 'c/t',
+
+				// Learn about plugins: https://revealjs.com/plugins/
+				plugins: [ RevealZoom, RevealNotes, RevealSearch, RevealMath.KaTeX ]
+			});
+
+		</script>
+
+	</body>
+</html>
